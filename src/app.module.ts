@@ -16,12 +16,12 @@ import { CsvService } from './csv.service';
         secure: false, // TLS
         auth: {
           // TODO: Replace with your actual Gmail credentials
-          user: 'jedex0050@gmail.com', // ← Your Gmail address (correct!)
-          pass: 'komt zviu tjar yqsw'
+          user: 'jatinguptajg34@gmail.com', // ← Your Gmail address (correct!)
+          pass: 'oiva hwdk zhvo ghvh'
         },
       },
       defaults: {
-        from: '"Jatin Gupta" <jedex0050@gmail.com>', // ← Fixed format
+        from: '"Jatin Gupta" <jatinguptajg34@gmail.com>', // ← Fixed format
       },
       template: {
         dir: process.cwd() + '/dist/templates', // Use dist directory for templates

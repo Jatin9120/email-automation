@@ -92,6 +92,51 @@ export class AppController {
     }
   }
 
+  @Post('send-all-emails')
+  async sendAllEmails(@Body() request: { csvPath?: string }) {
+    try {
+      const csvPath = request.csvPath || './info.csv';
+      
+      await this.emailService.loadRecipients(csvPath);
+      const result = await this.emailService.sendAllEmails();
+      
+      return {
+        success: true,
+        message: 'All emails sent successfully',
+        data: result
+      };
+    } catch (error) {
+      return {
+        success: false,
+        message: 'Failed to send all emails',
+        error: error.message
+      };
+    }
+  }
+
+  @Post('resume-emails')
+  async resumeEmails(@Body() request: { csvPath?: string; startBatch: number }) {
+    try {
+      const csvPath = request.csvPath || './info.csv';
+      const startBatch = request.startBatch || 1;
+      
+      await this.emailService.loadRecipients(csvPath);
+      const result = await this.emailService.resumeFromBatch(startBatch);
+      
+      return {
+        success: true,
+        message: `Resumed sending emails from batch ${startBatch}`,
+        data: result
+      };
+    } catch (error) {
+      return {
+        success: false,
+        message: 'Failed to resume emails',
+        error: error.message
+      };
+    }
+  }
+
   @Post('send-bulk-emails')
   async sendBulkEmails(@Body() request: { csvPath?: string; batchSize?: number }) {
     try {
