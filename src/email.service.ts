@@ -81,7 +81,7 @@ export class EmailService {
           await this.mailerService.sendMail({
             to: recipient.email,
             subject: `Application for ${recipient.role} at ${recipient.company}`,
-            template: 'job-application',
+            template: 'application',
             context: { 
               company: recipient.company, 
               role: recipient.role,
