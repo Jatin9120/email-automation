@@ -1,0 +1,39 @@
+### Test the new email sending functionality
+
+### 1. Send email to individual recruiter
+POST http://localhost:3000/send-email
+Content-Type: application/json
+
+{
+  "email": "recruiter@company.com",
+  "company": "Tech Company Inc",
+  "role": "Senior Software Developer",
+  "linkedin": "https://linkedin.com/in/jatingupta",
+  "portfolio": "https://jatingupta.dev",
+  "resumeLink": "https://jatingupta.dev/resume"
+}
+
+### 2. Send email to another recruiter (minimal data)
+POST http://localhost:3000/send-email
+Content-Type: application/json
+
+{
+  "email": "hr@startup.com",
+  "company": "StartupXYZ",
+  "role": "Full Stack Developer"
+}
+
+### 3. TEST ENDPOINT - Send emails to specific test addresses
+GET http://localhost:3000/test-emails
+
+### 4. Send bulk emails from CSV
+POST http://localhost:3000/send-bulk-emails
+Content-Type: application/json
+
+{
+  "csvPath": "./info.csv",
+  "batchSize": 25
+}
+
+### 5. Get application status
+GET http://localhost:3000/ 
